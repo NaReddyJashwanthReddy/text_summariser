@@ -1,0 +1,7 @@
+model1 : facebook/bart-large-cnn
+
+model2 : t5-base
+
+logging : 
+  level : INFO
+  file  : logs/app.log

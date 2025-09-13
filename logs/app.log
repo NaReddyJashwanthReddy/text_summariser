@@ -1,0 +1,392 @@
+2025-09-13 16:38:45,796 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 16:38:46,171 - ERROR - Error loading model facebook/bart-large-cnn: There was a specific connection error when trying to load facebook/bart-large-cnn:
+401 Client Error: Unauthorized for url: https://huggingface.co/facebook/bart-large-cnn/resolve/main/tokenizer_config.json (Request ID: Root=1-68c550bd-1c19f4fe1295c3ad2a183cf2;752cf344-19c6-4003-9692-3bf924b1c2fa)
+
+Invalid credentials in Authorization header
+Traceback (most recent call last):
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\utils\_http.py", line 409, in hf_raise_for_status
+    response.raise_for_status()
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\requests\models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/facebook/bart-large-cnn/resolve/main/tokenizer_config.json
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\utils\hub.py", line 478, in cached_files
+    hf_hub_download(
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 1010, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 1117, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 1658, in _raise_on_head_call_error
+    raise head_call_error
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 1546, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\utils\_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 1463, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 286, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\file_download.py", line 310, in _request_wrapper
+    hf_raise_for_status(response)
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\huggingface_hub\utils\_http.py", line 482, in hf_raise_for_status
+    raise _format(HfHubHTTPError, str(e), response) from e
+huggingface_hub.errors.HfHubHTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/facebook/bart-large-cnn/resolve/main/tokenizer_config.json (Request ID: Root=1-68c550bd-1c19f4fe1295c3ad2a183cf2;752cf344-19c6-4003-9692-3bf924b1c2fa)
+
+Invalid credentials in Authorization header
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 16, in __init__
+    self.tokenizer=BartTokenizer.from_pretrained(self.model_name,quantization_config=self.quantization_config,device_map='cuda')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\tokenization_utils_base.py", line 1967, in from_pretrained
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\utils\hub.py", line 321, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\utils\hub.py", line 562, in cached_files
+    raise OSError(f"There was a specific connection error when trying to load {path_or_repo_id}:\n{e}") from e
+OSError: There was a specific connection error when trying to load facebook/bart-large-cnn:
+401 Client Error: Unauthorized for url: https://huggingface.co/facebook/bart-large-cnn/resolve/main/tokenizer_config.json (Request ID: Root=1-68c550bd-1c19f4fe1295c3ad2a183cf2;752cf344-19c6-4003-9692-3bf924b1c2fa)
+
+Invalid credentials in Authorization header
+2025-09-13 16:38:48,160 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 16:40:54,680 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 16:40:58,126 - ERROR - Error loading model facebook/bart-large-cnn: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 17, in __init__
+    self.bartmodel=BartForConditionalGeneration.from_pretrained(self.model_name,quantization_config=self.quantization_config,device_map='cuda',use_auth_token=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\modeling_utils.py", line 288, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\modeling_utils.py", line 4933, in from_pretrained
+    raise ValueError(
+ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+2025-09-13 16:40:59,947 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 16:42:36,751 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 16:42:38,419 - ERROR - Error loading model facebook/bart-large-cnn: Using `bitsandbytes` 4-bit quantization requires Accelerate: `pip install 'accelerate>=0.26.0'`
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 17, in __init__
+    self.bartmodel=BartForConditionalGeneration.from_pretrained(self.model_name,quantization_config=self.quantization_config,use_auth_token=False)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\modeling_utils.py", line 288, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\modeling_utils.py", line 5008, in from_pretrained
+    hf_quantizer, config, dtype, device_map = get_hf_quantizer(
+                                              ^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\quantizers\auto.py", line 319, in get_hf_quantizer
+    hf_quantizer.validate_environment(
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\quantizers\quantizer_bnb_4bit.py", line 72, in validate_environment
+    raise ImportError(
+ImportError: Using `bitsandbytes` 4-bit quantization requires Accelerate: `pip install 'accelerate>=0.26.0'`
+2025-09-13 16:42:40,257 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 16:47:27,088 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 16:47:29,187 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-09-13 16:54:53,540 - INFO - successfully loaded the model
+2025-09-13 16:54:53,574 - INFO - Starting the loading process of model2
+2025-09-13 16:54:55,050 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-09-13 16:54:57,663 - ERROR - model2 loading unsuccessfull.....
+2025-09-13 16:56:35,545 - INFO - Starting the loading process of model2
+2025-09-13 16:56:36,757 - ERROR - model2 loading unsuccessfull.....
+2025-09-13 16:56:51,588 - INFO - Starting the loading process of model2
+2025-09-13 16:56:52,271 - ERROR - model2 loading unsuccessfull.....
+2025-09-13 16:58:31,907 - INFO - Starting the loading process of model2
+2025-09-13 16:58:32,280 - ERROR - model2 loading unsuccessfull.....
+2025-09-13 16:59:42,456 - INFO - Starting the loading process of model2
+2025-09-13 16:59:49,220 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-09-13 17:03:46,102 - INFO - Model2 successfully loaded
+2025-09-13 17:04:49,983 - ERROR - Exception in summerization: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'max_new_tokens'
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'max_new_tokens'
+2025-09-13 17:05:23,178 - INFO - Start Generating summary
+2025-09-13 17:05:23,519 - ERROR - Exception in summerization: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument index in method wrapper_CUDA__index_select)
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 42, in summerization
+    output=self.bartmodel.generate(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\generation\utils.py", line 2337, in generate
+    model_kwargs = self._prepare_encoder_decoder_kwargs_for_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\generation\utils.py", line 856, in _prepare_encoder_decoder_kwargs_for_generation
+    model_kwargs["encoder_outputs"]: ModelOutput = encoder(**encoder_kwargs)  # type: ignore
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\bart\modeling_bart.py", line 834, in forward
+    inputs_embeds = self.embed_tokens(input_ids)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\bart\modeling_bart.py", line 115, in forward
+    return super().forward(input_ids) * self.embed_scale
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument index in method wrapper_CUDA__index_select)
+2025-09-13 17:06:35,791 - INFO - Start Generating summary
+2025-09-13 17:06:35,798 - ERROR - Exception in summerization: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument index in method wrapper_CUDA__index_select)
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 42, in summerization
+    output=self.bartmodel.generate(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\generation\utils.py", line 2337, in generate
+    model_kwargs = self._prepare_encoder_decoder_kwargs_for_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\generation\utils.py", line 856, in _prepare_encoder_decoder_kwargs_for_generation
+    model_kwargs["encoder_outputs"]: ModelOutput = encoder(**encoder_kwargs)  # type: ignore
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\bart\modeling_bart.py", line 834, in forward
+    inputs_embeds = self.embed_tokens(input_ids)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\bart\modeling_bart.py", line 115, in forward
+    return super().forward(input_ids) * self.embed_scale
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument index in method wrapper_CUDA__index_select)
+2025-09-13 17:07:42,390 - ERROR - Exception in summerization: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'max_new_tokens'
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'max_new_tokens'
+2025-09-13 17:09:10,542 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:09:14,867 - INFO - successfully loaded the model
+2025-09-13 17:09:14,871 - INFO - Starting the loading process of model2
+2025-09-13 17:09:17,669 - INFO - Model2 successfully loaded
+2025-09-13 17:09:19,492 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:09:26,912 - INFO - Start Generating summary
+2025-09-13 17:09:51,674 - ERROR - Exception in summerization: BartTokenizer has no attribute batch_decoder
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 50, in summerization
+    outputs=self.tokenizer.batch_decoder(output,skip_special_tokens=True,skip_prompt=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\tokenization_utils_base.py", line 1099, in __getattr__
+    raise AttributeError(f"{self.__class__.__name__} has no attribute {key}")
+AttributeError: BartTokenizer has no attribute batch_decoder. Did you mean: 'batch_decode'?
+2025-09-13 17:11:09,748 - INFO - Start Generating summary
+2025-09-13 17:11:28,631 - ERROR - Exception in summerization: BartTokenizer has no attribute batch_decoder
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\bardsummarizer.py", line 50, in summerization
+    outputs=self.tokenizer.batch_decode(output,skip_special_tokens=True,skip_prompt=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\tokenization_utils_base.py", line 1099, in __getattr__
+    raise AttributeError(f"{self.__class__.__name__} has no attribute {key}")
+AttributeError: BartTokenizer has no attribute batch_decoder. Did you mean: 'batch_decode'?
+2025-09-13 17:12:36,045 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:12:39,122 - INFO - successfully loaded the model
+2025-09-13 17:12:39,124 - INFO - Starting the loading process of model2
+2025-09-13 17:12:41,903 - INFO - Model2 successfully loaded
+2025-09-13 17:12:43,829 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:12:51,967 - INFO - Start Generating summary
+2025-09-13 17:13:10,123 - INFO - summarization ended
+2025-09-13 17:13:27,200 - ERROR - Exception in summerization: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'do_sample'
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: T5ForConditionalGeneration.forward() got an unexpected keyword argument 'do_sample'
+2025-09-13 17:14:31,935 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:14:34,670 - INFO - successfully loaded the model
+2025-09-13 17:14:34,672 - INFO - Starting the loading process of model2
+2025-09-13 17:14:37,489 - INFO - Model2 successfully loaded
+2025-09-13 17:14:39,604 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:14:49,931 - ERROR - Exception in summerization: You have to specify either decoder_input_ids or decoder_inputs_embeds
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 1763, in forward
+    decoder_outputs = self.decoder(
+                      ^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 990, in forward
+    raise ValueError(f"You have to specify either {err_msg_prefix}input_ids or {err_msg_prefix}inputs_embeds")
+ValueError: You have to specify either decoder_input_ids or decoder_inputs_embeds
+2025-09-13 17:17:16,227 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:17:19,254 - INFO - successfully loaded the model
+2025-09-13 17:17:19,259 - INFO - Starting the loading process of model2
+2025-09-13 17:17:22,683 - INFO - Model2 successfully loaded
+2025-09-13 17:17:24,562 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:17:43,076 - ERROR - Exception in summerization: You have to specify either decoder_input_ids or decoder_inputs_embeds
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 1763, in forward
+    decoder_outputs = self.decoder(
+                      ^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 990, in forward
+    raise ValueError(f"You have to specify either {err_msg_prefix}input_ids or {err_msg_prefix}inputs_embeds")
+ValueError: You have to specify either decoder_input_ids or decoder_inputs_embeds
+2025-09-13 17:33:07,164 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:33:10,238 - INFO - successfully loaded the model
+2025-09-13 17:33:10,240 - INFO - Starting the loading process of model2
+2025-09-13 17:33:12,982 - INFO - Model2 successfully loaded
+2025-09-13 17:33:14,720 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:36:10,751 - INFO - Start Generating summary
+2025-09-13 17:36:27,745 - INFO - summarization ended
+2025-09-13 17:36:38,052 - ERROR - Exception in summerization: You have to specify either decoder_input_ids or decoder_inputs_embeds
+Traceback (most recent call last):
+  File "C:\Users\tangw\transformers\text_summarizer\utils\healper.py", line 9, in wrapper
+    return func(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\transformers\text_summarizer\Model\tssummarizer.py", line 38, in summerization
+    output_tokens=self.model2(
+                  ^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 1763, in forward
+    decoder_outputs = self.decoder(
+                      ^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\torch\nn\modules\module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tangw\anaconda3\Lib\site-packages\transformers\models\t5\modeling_t5.py", line 990, in forward
+    raise ValueError(f"You have to specify either {err_msg_prefix}input_ids or {err_msg_prefix}inputs_embeds")
+ValueError: You have to specify either decoder_input_ids or decoder_inputs_embeds
+2025-09-13 17:41:04,856 - INFO - Model name : facebook/bart-large-cnn
+2025-09-13 17:41:07,959 - INFO - successfully loaded the model
+2025-09-13 17:41:07,965 - INFO - Starting the loading process of model2
+2025-09-13 17:41:10,831 - INFO - Model2 successfully loaded
+2025-09-13 17:41:12,619 - WARNING - From C:\Users\tangw\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+2025-09-13 17:41:40,474 - INFO - Start Generating summary
+2025-09-13 17:41:43,088 - INFO - summarization ended
+2025-09-13 17:41:59,745 - INFO - Start Generating summary
+2025-09-13 17:42:03,679 - INFO - summarization ended
